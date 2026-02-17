@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 interface PortalProps {
   title: string;
@@ -8,6 +9,8 @@ interface PortalProps {
 
 function Portals({ title, imageSrc, description }: PortalProps) {
   const [showCard, setShowCard] = useState(false);
+
+  const navigate = useNavigate();
 
   return (
     <div onClick={() => setShowCard(true)}>
@@ -19,7 +22,7 @@ function Portals({ title, imageSrc, description }: PortalProps) {
           <h2 className="text-xl font-bold text-wrap text-white">{title}</h2>
           <img
             src={imageSrc}
-            alt="Cooper-Complex-2."
+            alt="Building Image"
             className="w-50 h-50 rounded-full border-2 border-blue-500 shadow-2xl hover:scale-105 transition-transform duration-300 cursor-pointer"
           />
         </div>
@@ -34,9 +37,14 @@ function Portals({ title, imageSrc, description }: PortalProps) {
           <h2 className="text-xl font-bold text-wrap text-black">
             {title} Portal
           </h2>
-          <img src={imageSrc} alt="Cooper-Complex-2." />
+          <img src={imageSrc} alt="Building Image" />
           <p className="font-semibold">{description}</p>
-          <button className="mt-2 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+          <button
+            className="mt-2 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+            onClick={() =>
+              navigate({ pathname: title.toLowerCase().replace(/\s/g, "") })
+            }
+          >
             View Portal
           </button>
         </div>

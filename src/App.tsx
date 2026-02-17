@@ -1,7 +1,17 @@
 import HomePage from "./home_page";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import StemPage from "./stemdepartment";
 
 function App() {
-  return <HomePage />;
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/home" element={<HomePage />} />
+        <Route path="/stemdepartment" element={<StemPage />} />
+      </Routes>
+    </Router>
+  );
 }
 
 export default App;
